@@ -1,0 +1,29 @@
+{
+  "$comment": "两个输入模板：questions.json（第 0 步，模型据任务书拆题）与 answers.json（第 2 步，逐题作答 + 证据）",
+  "questions": {
+    "questions": [
+      { "qid": "Q1", "question": "案例要问的可判定问题（原话或等价改写）", "type": "定位|数值|结构|顺序|清单|判断" }
+    ]
+  },
+  "answers": {
+    "answers": [
+      {
+        "qid": "Q1",
+        "question": "对应问题",
+        "answer": "结论优先，可含数值；数值必须能在证据块原文里找到",
+        "evidence": [
+          { "page": 8, "seq": 12, "quote": "该块中逐字摘录的一句，不许改写或跨块拼接",
+            "note": "为何这句支持答案" }
+        ],
+        "derived": [
+          { "value": "25", "source": "sections.json 章节计数（结构性数字必须申报来源）" }
+        ],
+        "confidence": "high|medium|low"
+      }
+    ],
+    "status": "success|partial|failed|stuck",
+    "unreported": [{ "qid": "Q7", "reason": "材料中未找到相关表述" }],
+    "limits": ["partial/failed 时必填"],
+    "changes": [{ "step": "answers", "change": "Q3 原引句跨块，已回原文重摘" }]
+  }
+}
